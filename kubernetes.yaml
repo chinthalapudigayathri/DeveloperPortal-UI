@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: developerportal-ui
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: developerportal-ui
+  template:
+    metadata:
+      labels:
+        app: developerportal-ui
+    spec:
+      containers:
+        - name: frontend
+          image: gayathrichinthalapudi/developerportal-ui:latest
+          ports:
+            - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: developerportal-ui-service
+spec:
+  selector:
+    app: developerportal-ui
+  ports:
+    - port: 80
+      targetPort: 80
+  type: LoadBalancer
